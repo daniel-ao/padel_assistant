@@ -1,10 +1,10 @@
-import { draftMessage, SAMPLE_NOTES, skillName, TRAINEES } from '../app/data'
+import { draftMessage, exampleData, skillName, type SkillId } from '../app/data'
 import { Check, Mic } from '../shared/icons'
 
 // The phone in "How it works". Five screens stacked; the active one fades in over the others.
 
-const sophie = TRAINEES[0]
-const note = SAMPLE_NOTES[0]
+const sophie = exampleData().trainees[0]
+const note = { worked: ['bandeja'] as SkillId[], strengths: ['forehand'] as SkillId[], weak: ['Backhand volley late', 'No footwork after serve'], next: 'wallExits' as SkillId }
 
 function Status({ time }: { time: string }) {
   return (
@@ -120,7 +120,7 @@ export function ConfirmScreen() {
 }
 
 function ProfileScreen() {
-  const rows = Object.entries(sophie.skills).slice(0, 7)
+  const rows = Object.entries(sophie.skills).slice(0, 7) as [string, { start: number; now: number }][]
   return (
     <div className="ph__screen">
       <Status time="18:55" />
@@ -151,7 +151,7 @@ function MessageScreen() {
       <p className="ph__eyebrow">Message</p>
       <p className="ph__title">To Sophie</p>
       <p className="ph__sub">Arabizi · her register</p>
-      <p className="ph__bubble">{draftMessage({ ...sophie, lang: 'lb', script: 'arabizi' }, note, 'arabizi')}</p>
+      <p className="ph__bubble">{draftMessage({ first: 'Sophie', who: 'f', weakSkills: ['bhVolley', 'footwork'], next: 'wallExits' }, 'arabizi')}</p>
       <span className="ph__confirm ph__confirm--wa">Send on WhatsApp</span>
     </div>
   )

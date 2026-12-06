@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { Back, Home, ListIcon, People, Racket } from '../shared/icons'
+import { Back, Mic, People, Racket } from '../shared/icons'
 import { LogoMark } from '../shared/Logo'
 import { StoreProvider } from './store'
 import './app.css'
@@ -20,8 +20,9 @@ export function AppShell() {
             The demo app, <em>with sample trainees.</em>
           </p>
           <p className="app-stage__note">
-            Hold the yellow button to record. Your voice only drives the animation for now: each recording plays one of three
-            sample notes (Sophie, Karim, Group B) until transcription is connected.
+            Tap the yellow button and talk, or type. Name the player, say what you worked on, what was
+            good, what to work on and what is next. Or play one of the five example notes. Everything
+            you add stays in this browser.
           </p>
         </aside>
         <div className="app">
@@ -35,9 +36,8 @@ export function AppShell() {
 
 function TabBar() {
   const tabs = [
-    { to: '/app', label: 'Home', icon: <Home />, end: true },
-    { to: '/app/plan', label: 'Plan', icon: <ListIcon /> },
-    { to: '/app/trainees', label: 'Trainees', icon: <People /> },
+    { to: '/app', label: 'Debrief', icon: <Mic />, end: true },
+    { to: '/app/people', label: 'Players', icon: <People /> },
     { to: '/app/drills', label: 'Drills', icon: <Racket /> },
   ]
   return (

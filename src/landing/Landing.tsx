@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { draftMessage, SAMPLE_NOTES, TRAINEES, type MsgVariant } from '../app/data'
+import { draftMessage, exampleData, type MsgVariant } from '../app/data'
 import { Button } from '../shared/Button'
 import { Pause, Play } from '../shared/icons'
 import { LogoMark, Wordmark } from '../shared/Logo'
@@ -350,7 +350,6 @@ const VARIANTS: { v: MsgVariant; label: string }[] = [
 
 function Languages() {
   const [v, setV] = useState<MsgVariant>('arabizi')
-  const karim = TRAINEES[1]
   return (
     <section id="languages" className="langs" data-bg={C.clay} data-fg={C.ink}>
       <div className="wrap">
@@ -397,7 +396,7 @@ function Languages() {
           <div className="bubble-stage">
             {VARIANTS.map((x) => (
               <p key={x.v} className={`bubble ${v === x.v ? 'is-on' : ''}`} dir={x.v === 'arabic' ? 'rtl' : 'ltr'}>
-                {draftMessage(karim, SAMPLE_NOTES[1], x.v)}
+                {draftMessage({ first: 'Karim', who: 'm', weakSkills: ['vibora'], next: 'chiquita' }, x.v)}
               </p>
             ))}
             <span className="bubble-stage__to">To Karim · after his 90 minutes</span>
@@ -412,7 +411,7 @@ function Languages() {
 
 function SkillMap() {
   const [now, setNow] = useState(true)
-  const rows = Object.entries(TRAINEES[0].skills)
+  const rows = Object.entries(exampleData().trainees[0].skills) as [string, { start: number; now: number }][]
   return (
     <section id="progress" className="skills" data-bg={C.paper2} data-fg={C.ink}>
       <div className="wrap skills__grid">
