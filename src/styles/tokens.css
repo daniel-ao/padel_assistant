@@ -1,0 +1,77 @@
+/*
+ * Padel Assistant brand tokens. The colours are the PRD's, unchanged.
+ * "The Fades" are 25-stop gradients mixed in OKLab (scripts/fade.py makes them):
+ * fewer stops show bands, so never shorten them.
+ */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/Fraunces.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/Fraunces-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* PRD palette */
+  --ink: #16201c;
+  --ink-2: #33403a;
+  --muted: #6a746f;
+  --court: #1d4a3e;
+  --court-2: #2e6956;
+  --court-soft: #dce7e1;
+  --ball: #dde85b;
+  --clay: #b4532f;
+  --clay-soft: #f3e2d9;
+  --paper: #f7f5ef;
+  --paper-2: #efece3;
+  --line: #d8d4c8;
+
+  /* Court Fade: night court to ball. The brand's signature gradient. */
+  --fade-court:
+    #16201c 0%, #17231f 4.17%, #182722 8.33%, #192c26 12.5%, #1a312a 16.67%, #1b372e 20.83%, #1c3c33 25%,
+    #1c4137 29.17%, #1d463b 33.33%, #1d4a3e 37.5%, #1f4e41 41.67%, #225345 45.83%, #25594a 50%, #29604f 54.17%,
+    #2c6553 58.33%, #306a56 62.5%, #3f7459 66.67%, #52815b 70.83%, #66905d 75%, #7ca05f 79.17%, #92b060 83.33%,
+    #a7c060 87.5%, #bcd05f 91.67%, #cedd5d 95.83%, #dde85b 100%;
+  /* Clay Fade: paper to clay, for warm accents. */
+  --fade-clay:
+    #f7f5ef 0%, #f7f4ed 4.17%, #f6f2ec 8.33%, #f6f0ea 12.5%, #f6eee7 16.67%, #f5ece5 20.83%, #f5eae3 25%,
+    #f4e8e0 29.17%, #f4e6de 33.33%, #f4e5dc 37.5%, #f3e3da 41.67%, #f2e1d7 45.83%, #f0d8cd 50%, #eccfc2 54.17%,
+    #e8c4b5 58.33%, #e3b9a7 62.5%, #deac99 66.67%, #d9a08a 70.83%, #d3937b 75%, #ce876d 79.17%, #c87b5f 83.33%,
+    #c26f51 87.5%, #bd6545 91.67%, #b85b39 95.83%, #b4532f 100%;
+  /* Dawn Fade: paper to court, for quiet bands. */
+  --fade-dawn:
+    #f7f5ef 0%, #f5f4ee 4.17%, #f3f3ed 8.33%, #f1f2ec 12.5%, #eff1eb 16.67%, #ecefe9 20.83%, #e9eee8 25%,
+    #e7ede7 29.17%, #e4ebe5 33.33%, #e2eae4 37.5%, #e0e9e3 41.67%, #dee8e2 45.83%, #dce7e1 50%, #d1dfd8 54.17%,
+    #c4d5cd 58.33%, #b6cac1 62.5%, #a6bfb4 66.67%, #95b3a6 70.83%, #85a699 75%, #749a8b 79.17%, #648e7e 83.33%,
+    #558372 87.5%, #467967 91.67%, #39705e 95.83%, #2e6956 100%;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Every colour change in the product eases over this. Never snap a colour. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fade-time: 600ms;
+}
+
+/*
+ * Registered colours can be transitioned inside gradients, which plain CSS cannot do.
+ * Buttons and chips use these so a hover glides from one colour to the next.
+ */
+@property --c1 { syntax: '<color>'; inherits: false; initial-value: #16201c; }
+@property --c2 { syntax: '<color>'; inherits: false; initial-value: #16201c; }
+@property --c3 { syntax: '<color>'; inherits: false; initial-value: #16201c; }
+@property --glow { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
