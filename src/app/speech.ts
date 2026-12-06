@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 // Voice dictation with the browser's own speech recognition (Chrome, Edge, Safari), like the
-// dental assistant. Lebanese Arabic uses ar-LB. What is heard is added to the note, which stays
+// dental assistant, in French or English. What is heard is added to the note, which stays
 // editable. Where the browser has no speech recognition, the coach types instead.
 
 type Rec = {

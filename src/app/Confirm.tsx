@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Check } from '../shared/icons'
 import { Screen } from './AppShell'
-import { LEVELS, SKILLS, skillName, type Gender, type Level, type SkillId } from './data'
+import { LEVELS, SKILLS, skillName, type Level, type SkillId } from './data'
 import { newTrainee, useStore, type Card } from './store'
 
 type Field = 'who' | 'minutes' | 'worked' | 'strengths' | 'weak' | 'next' | 'mood'
@@ -36,7 +36,6 @@ export function ConfirmScreen() {
   const [card, setCard] = useState<Card | null>(store.draft)
   const [open, setOpen] = useState<Field | null>(store.draft?.target ? null : 'who')
   const [newName, setNewName] = useState(store.draft?.newName ?? '')
-  const [newGender, setNewGender] = useState<Gender>('m')
   const [newLevel, setNewLevel] = useState<Level>(state?.level ?? 'Intermediate')
   const [transcript, setTranscript] = useState(false)
   if (!card) return <Navigate to="/app" replace />
@@ -52,7 +51,7 @@ export function ConfirmScreen() {
   const nameOf = (id?: string) => store.trainees.find((t) => t.id === id)?.name.split(' ')[0]
 
   const createNew = () => {
-    const t = { ...newTrainee(newName.trim()), gender: newGender, levelLabel: newLevel, rating: { Beginner: 1.5, Intermediate: 2.5, Advanced: 4 }[newLevel] }
+    const t = { ...newTrainee(newName.trim()), levelLabel: newLevel, rating: { Beginner: 1.5, Intermediate: 2.5, Advanced: 4 }[newLevel] }
     store.saveTrainee(t)
     setCard({ ...card, target: { kind: 'trainee', id: t.id }, newName: undefined })
     setOpen(null)
@@ -87,11 +86,6 @@ export function ConfirmScreen() {
                 <p className="field-label">{card.newName ? 'New player from your note' : 'New player'}</p>
                 <input className="input" value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Name" />
                 <div className="chips">
-                  {(['m', 'f'] as Gender[]).map((g) => (
-                    <button key={g} className={`chip ${newGender === g ? 'is-on' : ''}`} onClick={() => setNewGender(g)}>
-                      {g === 'm' ? 'He' : 'She'}
-                    </button>
-                  ))}
                   {LEVELS.map((l) => (
                     <button key={l} className={`chip ${newLevel === l ? 'is-on' : ''}`} onClick={() => setNewLevel(l)}>
                       {l}

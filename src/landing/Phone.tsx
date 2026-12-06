@@ -150,8 +150,8 @@ function MessageScreen() {
       <Status time="18:56" />
       <p className="ph__eyebrow">Message</p>
       <p className="ph__title">To Sophie</p>
-      <p className="ph__sub">Arabizi · her register</p>
-      <p className="ph__bubble">{draftMessage({ first: 'Sophie', who: 'f', weakSkills: ['bhVolley', 'footwork'], next: 'wallExits' }, 'arabizi')}</p>
+      <p className="ph__sub">Français · her language</p>
+      <p className="ph__bubble">{draftMessage({ first: 'Sophie', who: 'f', weakSkills: ['bhVolley', 'footwork'], next: 'wallExits' }, 'fr')}</p>
       <span className="ph__confirm ph__confirm--wa">Send on WhatsApp</span>
     </div>
   )

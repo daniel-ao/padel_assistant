@@ -19,11 +19,11 @@ function useSubject() {
     const counts: Record<string, number> = {}
     members.forEach((m) => (counts[m.levelLabel] = (counts[m.levelLabel] ?? 0) + 1))
     const level = ((Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] as Level) ?? 'Intermediate') as Level
-    return { kind: 'group' as const, id: g.id, name: g.name, goal: g.goal, level, members, last: g.history[0] as SessionEntry | undefined, lang: g.lang, script: g.script, trainee: undefined }
+    return { kind: 'group' as const, id: g.id, name: g.name, goal: g.goal, level, members, last: g.history[0] as SessionEntry | undefined, lang: g.lang, trainee: undefined }
   }
   const t = store.trainees.find((x) => x.id === id)
   if (!t) return null
-  return { kind: 'trainee' as const, id: t.id, name: t.name, goal: t.goal, level: t.levelLabel, members: [t], last: t.history[0], lang: t.lang, script: t.script, trainee: t }
+  return { kind: 'trainee' as const, id: t.id, name: t.name, goal: t.goal, level: t.levelLabel, members: [t], last: t.history[0], lang: t.lang, trainee: t }
 }
 
 const lastWeak = (t: Trainee, groupLast?: SessionEntry): SkillId | undefined =>
@@ -54,7 +54,7 @@ export function PlanScreen() {
         goal: s.goal,
         minutes,
         blocks,
-        lastSession: s.last ? { date: s.last.date, worked: s.last.worked, weak: s.last.weak.map((w) => (/[\u0600-\u06FF]/.test(w.text) ? `${w.playerId ? `${store.trainees.find((t) => t.id === w.playerId)?.name ?? ''}: ` : ''}${w.skill ? skillName(w.skill) : 'see last note'}` : w.text)), next: s.last.next } : undefined,
+        lastSession: s.last ? { date: s.last.date, worked: s.last.worked, weak: s.last.weak.map((w) => w.text), next: s.last.next } : undefined,
         players:
           s.kind === 'group'
             ? s.members.map((m) => {
@@ -134,8 +134,6 @@ export function PlanScreen() {
 /* ---------------- Message ---------------- */
 
 const VARIANTS: { v: MsgVariant; label: string }[] = [
-  { v: 'arabizi', label: 'Arabizi' },
-  { v: 'arabic', label: 'عربي' },
   { v: 'fr', label: 'FR' },
   { v: 'en', label: 'EN' },
 ]
@@ -148,7 +146,7 @@ export function MessageScreen() {
   const [edited, setEdited] = useState<Record<string, string>>({})
   const [toast, setToast] = useToast()
   if (!s) return <Navigate to="/app/people" replace />
-  const variant = v ?? defaultVariant(s.lang, s.script)
+  const variant = v ?? defaultVariant(s.lang)
   const t = s.trainee
   const minor = t?.isMinor ? { parent: t.parent || 'there', parentGender: t.parentGender } : undefined
 
@@ -193,7 +191,7 @@ export function MessageScreen() {
         ))}
       </div>
       <div className="wa">
-        <textarea className="wa__bubble" dir={variant === 'arabic' ? 'rtl' : 'ltr'} value={text} onChange={(e) => setEdited({ ...edited, [key]: e.target.value })} rows={9} aria-label="Message text" />
+        <textarea className="wa__bubble" value={text} onChange={(e) => setEdited({ ...edited, [key]: e.target.value })} rows={9} aria-label="Message text" />
       </div>
       <div className="bottom-action">
         <a className="big-btn" href={wa} target="_blank" rel="noreferrer">

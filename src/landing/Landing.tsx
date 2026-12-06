@@ -136,7 +136,7 @@ function Hero() {
         </h1>
         <div className="hero__aside" data-reveal style={{ transitionDelay: '300ms' }}>
           <p className="hero__lede">
-            After each lesson, press one button and say what you saw, in Lebanese Arabic, French or English. The assistant
+            After each lesson, press one button and say what you saw, in French or English. The assistant
             writes the trainee’s card, updates their skill map, drafts the next session from your own drills, and prepares a
             message home in your tone.
           </p>
@@ -156,7 +156,7 @@ function Hero() {
           <b>1</b> tap to talk
         </li>
         <li>
-          <b>3</b> languages, mixed freely
+          <b>2</b> languages, mixed freely
         </li>
         <li>
           <b>≤10 s</b> to confirm
@@ -239,7 +239,7 @@ function Problem() {
 
 /* ---------------- Marquee ---------------- */
 
-const WORDS = ['bandeja', 'ya3tik el 3afye', 'víbora', 'split step', 'vamos', 'sortie de vitre', 'chiquita', 'يلّا', 'bajada', 'el marra el jeye', 'volée de revers', 'back glass']
+const WORDS = ['bandeja', 'la prochaine fois', 'víbora', 'split step', 'vamos', 'sortie de vitre', 'chiquita', 'next time', 'bajada', 'globo', 'volée de revers', 'back glass']
 
 function Marquee() {
   const [paused, setPaused] = useState(false)
@@ -332,32 +332,30 @@ function HowItWorks() {
 
 /* ---------------- Languages ---------------- */
 
-const SENTENCE: [string, 'lb' | 'fr' | 'en'][] = [
-  ['Sophie, el', 'lb'],
+const SENTENCE: [string, 'fr' | 'en'][] = [
+  ['Sophie, sa', 'fr'],
   ['backhand volley', 'en'],
-  ['ba3do', 'lb'],
+  ['est encore', 'fr'],
   ['late,', 'en'],
   ['il faut travailler le', 'fr'],
   ['split step.', 'en'],
 ]
 
 const VARIANTS: { v: MsgVariant; label: string }[] = [
-  { v: 'arabizi', label: 'Arabizi' },
-  { v: 'arabic', label: 'عربي' },
   { v: 'fr', label: 'Français' },
   { v: 'en', label: 'English' },
 ]
 
 function Languages() {
-  const [v, setV] = useState<MsgVariant>('arabizi')
+  const [v, setV] = useState<MsgVariant>('fr')
   return (
     <section id="languages" className="langs" data-bg={C.clay} data-fg={C.ink}>
       <div className="wrap">
         <p className="eyebrow" data-reveal>
-          03 · Speaks like Beirut
+          03 · Speaks like you do
         </p>
         <h2 className="display h2" data-reveal>
-          Three languages <em>in one sentence</em> is just a normal sentence.
+          Two languages <em>in one sentence</em> is just a normal sentence.
         </h2>
         <p className="langs__sentence display" data-reveal>
           {SENTENCE.map(([w, l], i) => (
@@ -367,7 +365,6 @@ function Languages() {
           ))}
         </p>
         <div className="langs__key" data-reveal>
-          <span className="lw lw--lb">Lebanese Arabic</span>
           <span className="lw lw--fr">French</span>
           <span className="lw lw--en">English</span>
         </div>
@@ -376,8 +373,7 @@ function Languages() {
           <div className="langs__msg-copy">
             <h3 className="display">And it answers the way the trainee texts.</h3>
             <p>
-              Spoken Lebanese, never formal Arabic. Arabizi with 3, 7 and 2, or Arabic script. French or English when that is
-              what the trainee speaks. Warm, short, with your “vamos”.
+              French or English, whichever the trainee speaks. Warm, short, with your “vamos”.
             </p>
             <div className="seg" role="tablist" aria-label="Message language">
               {VARIANTS.map((x) => (
@@ -395,7 +391,7 @@ function Languages() {
           </div>
           <div className="bubble-stage">
             {VARIANTS.map((x) => (
-              <p key={x.v} className={`bubble ${v === x.v ? 'is-on' : ''}`} dir={x.v === 'arabic' ? 'rtl' : 'ltr'}>
+              <p key={x.v} className={`bubble ${v === x.v ? 'is-on' : ''}`}>
                 {draftMessage({ first: 'Karim', who: 'm', weakSkills: ['vibora'], next: 'chiquita' }, x.v)}
               </p>
             ))}
@@ -598,7 +594,7 @@ function Closing() {
       <div className="closing__fade" aria-hidden="true" />
       <div className="wrap closing__inner">
         <h2 className="display closing__title" data-reveal>
-          Yalla, <em>vamos.</em>
+          Ready? <em>Vamos.</em>
         </h2>
         <p data-reveal>Four weeks to build, two weeks on court with ten trainees, then we look at what you used.</p>
         <div data-reveal>

@@ -56,7 +56,15 @@ const Ctx = createContext<Store | null>(null)
 function load(): State {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return { ...EMPTY, ...JSON.parse(raw) }
+    if (raw) {
+      // Lebanese was taken out for now: older saved players and groups fall back to English.
+      const fix = <T extends { lang: string }>(x: T) => {
+        const { script: _drop, ...rest } = x as T & { script?: unknown }
+        return { ...rest, lang: x.lang === 'fr' ? 'fr' : 'en' } as T
+      }
+      const st = { ...EMPTY, ...JSON.parse(raw) } as State
+      return { ...st, trainees: st.trainees.map(fix), groups: st.groups.map(fix) }
+    }
   } catch {
     /* storage blocked: start empty */
   }
@@ -70,8 +78,7 @@ export function newTrainee(name = ''): Trainee {
     gender: 'm',
     levelLabel: 'Intermediate',
     rating: 2.5,
-    lang: 'lb',
-    script: 'arabizi',
+    lang: 'en',
     isMinor: false,
     goal: '',
     pack: { type: '10', total: 10, left: 10 },

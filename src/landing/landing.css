@@ -908,9 +908,6 @@
 .langs__key .lw {
   background-size: 100% 0.14em;
 }
-.lw--lb {
-  background-image: linear-gradient(90deg, #d3937b, var(--clay));
-}
 .lw--fr {
   background-image: linear-gradient(90deg, #4e7a6b, var(--court));
 }

@@ -57,7 +57,7 @@ export function SettingsScreen() {
         <h2>Voice</h2>
         <p className="panel__p">
           {speechSupported
-            ? 'Voice dictation uses this browser’s speech recognition (Lebanese Arabic, French, English). Pick the language you mostly speak; mixed sentences are fine, and you can fix the text before reading it.'
+            ? 'Voice dictation uses this browser’s speech recognition (French or English). Pick the language you mostly speak; mixed sentences are fine, and you can fix the text before reading it.'
             : 'This browser has no voice dictation. Chrome, Edge or Safari have it. You can always type.'}
         </p>
       </section>

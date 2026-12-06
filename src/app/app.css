@@ -530,7 +530,7 @@
 
 .bottom-action {
   position: sticky;
-  bottom: 5.2rem; /* sits just above the tab bar */
+  bottom: 0; /* the screen's bottom padding already clears the tab bar */
   z-index: 5;
   margin-top: auto;
   padding: 1.6rem 0 0.6rem;

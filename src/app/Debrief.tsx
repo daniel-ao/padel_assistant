@@ -9,7 +9,6 @@ import { speechSupported, useSpeech } from './speech'
 import { useStore, type Card } from './store'
 
 const LANGS = [
-  { code: 'ar-LB', label: 'Lebanese' },
   { code: 'fr-FR', label: 'Français' },
   { code: 'en-GB', label: 'English' },
 ]
@@ -22,7 +21,7 @@ export function DebriefScreen() {
   const [params] = useSearchParams()
   const pre = params.get('who')
   const [who, setWho] = useState<Who>(() => (pre ? { kind: pre.startsWith('g:') ? 'group' : 'trainee', id: pre.slice(2) } : null))
-  const [lang, setLang] = useState(() => localStorage.getItem('pa-lang') ?? 'ar-LB')
+  const [lang, setLang] = useState(() => LANGS.find((l) => l.code === localStorage.getItem('pa-lang'))?.code ?? 'en-GB')
   const [text, setText] = useState('')
   const speech = useSpeech((t) => setText((x) => (x ? `${x.replace(/\s+$/, '')} ${t}` : t)))
   const empty = !store.trainees.length && !store.groups.length

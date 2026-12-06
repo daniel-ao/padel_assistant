@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Mic } from '../shared/icons'
 import { Screen } from './AppShell'
-import { LEVELS, SKILLS, skillName, type Gender, type Group, type Lang, type Script, type Trainee } from './data'
+import { LEVELS, SKILLS, skillName, type Gender, type Group, type Lang, type Trainee } from './data'
 import { newTrainee, useStore, type Card, type ConfirmResult } from './store'
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
@@ -199,10 +199,6 @@ export function TraineeForm() {
           <input className="input" value={t.name} onChange={(e) => set({ name: e.target.value })} placeholder="e.g. Rami Saleh" autoFocus={!existing} />
         </label>
         <div className="field">
-          <span className="field-label">For messages in Lebanese</span>
-          <Choice<Gender> value={t.gender} options={[['m', 'He'], ['f', 'She']]} onChange={(gender) => set({ gender })} />
-        </div>
-        <div className="field">
           <span className="field-label">Level</span>
           <Choice value={t.levelLabel} options={LEVELS.map((l) => [l, l])} onChange={(levelLabel) => set({ levelLabel })} />
           <div className="rating">
@@ -212,8 +208,7 @@ export function TraineeForm() {
         </div>
         <div className="field">
           <span className="field-label">Writes in</span>
-          <Choice<Lang> value={t.lang} options={[['lb', 'Lebanese'], ['fr', 'Français'], ['en', 'English']]} onChange={(lang) => set({ lang })} />
-          {t.lang === 'lb' && <Choice<Script> value={t.script === 'latin' ? 'arabizi' : t.script} options={[['arabizi', 'Arabizi (3, 7, 2)'], ['arabic', 'عربي']]} onChange={(script) => set({ script })} />}
+          <Choice<Lang> value={t.lang} options={[['en', 'English'], ['fr', 'Français']]} onChange={(lang) => set({ lang })} />
         </div>
         <div className="field">
           <span className="field-label">Under 18</span>
@@ -278,7 +273,7 @@ export function GroupForm() {
   const store = useStore()
   const nav = useNavigate()
   const existing = store.groups.find((g) => g.id === id)
-  const [g, setG] = useState<Group>(() => existing ?? { id: Math.random().toString(36).slice(2, 10), name: '', memberIds: [], goal: '', lang: 'lb', script: 'arabizi', history: [] })
+  const [g, setG] = useState<Group>(() => existing ?? { id: Math.random().toString(36).slice(2, 10), name: '', memberIds: [], goal: '', lang: 'en', history: [] })
   const [quick, setQuick] = useState('')
   const [sure, setSure] = useState(false)
   const set = (p: Partial<Group>) => setG({ ...g, ...p })
@@ -328,8 +323,7 @@ export function GroupForm() {
         </div>
         <div className="field">
           <span className="field-label">Group chat language</span>
-          <Choice<Lang> value={g.lang} options={[['lb', 'Lebanese'], ['fr', 'Français'], ['en', 'English']]} onChange={(lang) => set({ lang })} />
-          {g.lang === 'lb' && <Choice<Script> value={g.script === 'latin' ? 'arabizi' : g.script} options={[['arabizi', 'Arabizi'], ['arabic', 'عربي']]} onChange={(script) => set({ script })} />}
+          <Choice<Lang> value={g.lang} options={[['en', 'English'], ['fr', 'Français']]} onChange={(lang) => set({ lang })} />
         </div>
         <label className="field">
           <span className="field-label">Goal</span>
@@ -365,7 +359,7 @@ export function ProfileScreen() {
   const [showStart, setShowStart] = useState(false)
   if (!t) return <Navigate to="/app/people" replace />
   const last = t.history[0]
-  const langLabel = { en: 'English', fr: 'Français', lb: t.script === 'arabic' ? 'Lebanese · عربي' : 'Lebanese · Arabizi' }[t.lang]
+  const langLabel = { en: 'English', fr: 'Français' }[t.lang]
   const groups = store.groups.filter((g) => g.memberIds.includes(t.id))
   const skills = SKILLS.filter((s) => t.skills[s.id])
   return (

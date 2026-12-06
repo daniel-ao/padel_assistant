@@ -15,13 +15,13 @@ test('Sophie, English', () => {
   assert.equal(r.next, 'wallExits')
 })
 
-test('Karim, Lebanese and French', () => {
+test('Karim, with an injury', () => {
   const r = readNote(EXAMPLE_NOTES[1].text, who)
   assert.deepEqual(r.target, { kind: 'trainee', id: 'ex-karim' })
   assert.equal(r.minutes, 90)
   assert.deepEqual(r.strengths, ['bandeja'])
   assert.equal(r.weak[0].skill, 'vibora')
-  assert.ok(r.injury?.includes('waja3'))
+  assert.ok(r.injury?.includes('elbow'))
   assert.equal(r.next, 'chiquita')
 })
 
@@ -41,14 +41,6 @@ test('A new name is offered as a new trainee', () => {
   assert.equal(r.level, 'Beginner')
   assert.equal(r.weak[0].skill, 'serve')
   assert.equal(r.next, 'forehand')
-})
-
-test('Arabic script', () => {
-  const r = readNote('مايا، ٦٠ دقيقة. الفورهاند منيح، بس الباكهاند ضعيف. المرة الجاية سيرف', who)
-  assert.ok(r.weak.some((w) => w.skill === 'backhand'))
-  assert.deepEqual(r.strengths, ['forehand'])
-  assert.equal(r.minutes, 60)
-  assert.equal(r.next, 'serve')
 })
 
 test('Nothing heard is left empty, not guessed', () => {

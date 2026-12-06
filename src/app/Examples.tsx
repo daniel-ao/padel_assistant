@@ -11,7 +11,7 @@ import { EXAMPLE_NOTES } from './data'
 function voiceFor(lang: string) {
   const vs = window.speechSynthesis?.getVoices() ?? []
   const base = lang.split('-')[0]
-  return vs.find((v) => v.lang === lang) ?? vs.find((v) => v.lang.startsWith(base)) ?? (base === 'ar' ? vs.find((v) => v.lang.startsWith('en')) : undefined)
+  return vs.find((v) => v.lang === lang) ?? vs.find((v) => v.lang.startsWith(base))
 }
 
 export function ExampleNotes({ onText, onPick }: { onText: (t: string) => void; onPick: (i: number) => void }) {
@@ -37,10 +37,8 @@ export function ExampleNotes({ onText, onPick }: { onText: (t: string) => void; 
       shown = Math.max(shown, Math.min(full.length, n))
       onText(full.slice(0, shown))
     }
-    // Arabizi read by a French or English voice sounds wrong, so Lebanese notes are typed silently
-    // unless the device has an Arabic voice.
     const v = voiceFor(ex.lang)
-    const canSpeak = 'speechSynthesis' in window && !!v && !(ex.lang === 'ar-LB' && !v.lang.startsWith('ar'))
+    const canSpeak = 'speechSynthesis' in window && !!v
     // Steady typing, about the speed of speech; the voice's word events pull it forward.
     timer.current = window.setInterval(() => {
       show(shown + 2)

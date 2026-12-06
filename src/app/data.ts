@@ -35,8 +35,7 @@ export const SKILLS: { id: SkillId; en: string; fr: string }[] = [
 ]
 export const skillName = (id: SkillId) => SKILLS.find((s) => s.id === id)?.en ?? id
 
-export type Lang = 'en' | 'fr' | 'lb'
-export type Script = 'latin' | 'arabizi' | 'arabic'
+export type Lang = 'en' | 'fr'
 export type Gender = 'f' | 'm'
 export type Level = 'Beginner' | 'Intermediate' | 'Advanced'
 export const LEVELS: Level[] = ['Beginner', 'Intermediate', 'Advanced']
@@ -67,7 +66,6 @@ export type Trainee = {
   levelLabel: Level
   rating: number
   lang: Lang
-  script: Script
   isMinor: boolean
   parent?: string
   parentGender?: Gender
@@ -83,7 +81,6 @@ export type Group = {
   memberIds: string[]
   goal: string
   lang: Lang
-  script: Script
   history: SessionEntry[]
 }
 
@@ -107,30 +104,30 @@ export function exampleData(): { trainees: Trainee[]; groups: Group[]; drills: D
   const t = (x: Omit<Trainee, 'history'> & { history?: SessionEntry[] }): Trainee => ({ history: [], ...x })
   const trainees: Trainee[] = [
     t({
-      id: 'ex-sophie', name: 'Sophie Martin', gender: 'f', levelLabel: 'Intermediate', rating: 3, lang: 'fr', script: 'latin', isMinor: false,
+      id: 'ex-sophie', name: 'Sophie Martin', gender: 'f', levelLabel: 'Intermediate', rating: 3, lang: 'fr', isMinor: false,
       goal: 'Win at the net in her club league', pack: { type: '10', total: 10, left: 6 },
       skills: { forehand: { start: 3, now: 4 }, backhand: { start: 2.5, now: 3 }, bhVolley: { start: 1.5, now: 2 }, bandeja: { start: 2, now: 3 }, wallExits: { start: 1, now: 1.5 }, footwork: { start: 1.5, now: 2 } },
       history: [{ id: uid(), date: daysAgo(14), minutes: 60, worked: ['bandeja'], strengths: ['forehand'], weak: [{ text: 'Backhand volley late', skill: 'bhVolley' }], next: 'wallExits' }],
     }),
     t({
-      id: 'ex-karim', name: 'Karim Haddad', gender: 'm', levelLabel: 'Advanced', rating: 4.5, lang: 'lb', script: 'arabizi', isMinor: false,
+      id: 'ex-karim', name: 'Karim Haddad', gender: 'm', levelLabel: 'Advanced', rating: 4.5, lang: 'en', isMinor: false,
       goal: 'P250 tournament in March', pack: { type: '10', total: 10, left: 3 },
       skills: { forehand: { start: 4, now: 4.5 }, bandeja: { start: 3.5, now: 4 }, vibora: { start: 2.5, now: 3 }, smash: { start: 3, now: 3.5 }, chiquita: { start: 2, now: 2.5 } },
       history: [{ id: uid(), date: daysAgo(5), minutes: 90, worked: ['vibora', 'smash'], strengths: ['bandeja'], weak: [{ text: 'Víbora too flat', skill: 'vibora' }], next: 'chiquita', mood: 'Tired' }],
     }),
     t({
-      id: 'ex-maya', name: 'Maya Khoury', gender: 'f', levelLabel: 'Beginner', rating: 1.5, lang: 'lb', script: 'arabic', isMinor: true, parent: 'Rania Khoury', parentGender: 'f',
+      id: 'ex-maya', name: 'Maya Khoury', gender: 'f', levelLabel: 'Beginner', rating: 1.5, lang: 'en', isMinor: true, parent: 'Rania Khoury', parentGender: 'f',
       goal: 'Rally with her friends', pack: { type: '10', total: 10, left: 8 },
       skills: { forehand: { start: 1.5, now: 2 }, backhand: { start: 1, now: 1.5 }, serve: { start: 1, now: 1.5 } },
     }),
     ...(['Paul Azar', 'Nour Saad', 'Elie Khalil', 'Tarek Fares'] as const).map((name, i) =>
       t({
-        id: `ex-${name.split(' ')[0].toLowerCase()}`, name, gender: (i === 1 ? 'f' : 'm') as Gender, levelLabel: 'Intermediate', rating: 2.5, lang: 'lb', script: 'arabizi', isMinor: false,
+        id: `ex-${name.split(' ')[0].toLowerCase()}`, name, gender: (i === 1 ? 'f' : 'm') as Gender, levelLabel: 'Intermediate', rating: 2.5, lang: 'en', isMinor: false,
         goal: 'Transitions to the net', pack: { type: 'term', total: 0, left: 0 }, skills: { fhVolley: { start: 2, now: 2.5 }, lob: { start: 2, now: 2 } },
       }),
     ),
   ]
-  const groups: Group[] = [{ id: 'ex-groupb', name: 'Group B', memberIds: ['ex-paul', 'ex-nour', 'ex-elie', 'ex-tarek'], goal: 'Transitions to the net', lang: 'lb', script: 'arabizi', history: [] }]
+  const groups: Group[] = [{ id: 'ex-groupb', name: 'Group B', memberIds: ['ex-paul', 'ex-nour', 'ex-elie', 'ex-tarek'], goal: 'Transitions to the net', lang: 'en', history: [] }]
   return { trainees, groups, drills: starterDrills() }
 }
 
@@ -152,7 +149,7 @@ export function starterDrills(): Drill[] {
 }
 
 // Five example voice notes, read aloud by the browser and typed into the note as if dictated.
-export const EXAMPLE_NOTES: { label: string; who: string; lang: 'en-GB' | 'fr-FR' | 'ar-LB'; text: string }[] = [
+export const EXAMPLE_NOTES: { label: string; who: string; lang: 'en-GB' | 'fr-FR'; text: string }[] = [
   {
     label: 'Private lesson, English',
     who: 'Sophie',
@@ -160,16 +157,16 @@ export const EXAMPLE_NOTES: { label: string; who: string; lang: 'en-GB' | 'fr-FR
     text: 'Sophie Martin. Intermediate. Today we worked on the bandeja. Her forehand is good, her backhand volley is late, she doesn’t move her feet after the serve. Next time, wall exits.',
   },
   {
-    label: 'Lebanese and French, with an injury',
+    label: 'Advanced player, with an injury',
     who: 'Karim',
-    lang: 'ar-LB',
-    text: 'Karim, 90 minutes. Ktir mni7 el bandeja lyom, bas el víbora ba3da flat, il faut couper plus. 3ando chway waja3 bel kou3 el yamin. El marra el jeye chiquita.',
+    lang: 'en-GB',
+    text: 'Karim, 90 minutes. Very good bandeja today, but his víbora is still too flat. He has a little pain in his right elbow. Next time, chiquita.',
   },
   {
-    label: 'Group of four, mixed',
+    label: 'Group of four, French',
     who: 'Group B',
     lang: 'fr-FR',
-    text: 'Group B, 90 minutes. On a fait le X drill. Nour et Paul super au filet. Elie y2akhar el split step. Tarek lazem y3alle el lob, trop court. Next time serve and take the net.',
+    text: 'Group B, 90 minutes. On a fait le X drill. Nour et Paul super au filet. Elie est en retard sur le split step. Tarek doit lober plus haut, trop court. La prochaine fois, service et montée au filet.',
   },
   {
     label: 'Kid, messages go to the parent',
@@ -188,35 +185,31 @@ export const EXAMPLE_NOTES: { label: string; who: string; lang: 'en-GB' | 'fr-FR
 /* ---------------- Messages in the trainee's language and register (F6) ---------------- */
 
 type Who = 'm' | 'f' | 'pl'
-type Tip = { en: string; fr: string; lb: (w: Who) => string; ar: (w: Who) => string }
-const g = (w: Who, m: string, f: string, pl: string) => (w === 'f' ? f : w === 'pl' ? pl : m)
-const same = (s: string) => () => s
+type Tip = { en: string; fr: string }
 
 const TIPS: Record<SkillId, Tip> = {
-  forehand: { en: 'forehand: turn your shoulders early', fr: 'coup droit : tourne les épaules tôt', lb: (w) => g(w, 'forehand: barrem ktefak bakkir', 'forehand: barme ktefik bakkir', 'forehand: barmo ktefkon bakkir'), ar: (w) => g(w, 'forehand: برّم كتافك بكّير', 'forehand: برمي كتافِك بكّير', 'forehand: برموا كتافكن بكّير') },
-  backhand: { en: 'backhand: shoulder turn, ball in front', fr: 'revers : épaule tournée, balle devant', lb: same('backhand: el kitf mbarram, w el tabe 2eddem'), ar: same('backhand: الكتف مبرّم، والطابة قدّام') },
-  fhVolley: { en: 'volley in front of you, short swing', fr: 'volée devant toi, geste court', lb: (w) => g(w, 'el volley 2eddemak, w ma t2awwel el darbe', 'el volley 2eddemik, w ma t2awle el darbe', 'el volley 2eddemkon, w ma t2awlo el darbe'), ar: (w) => g(w, 'الـ volley قدّامك، وما تطوّل الضربة', 'الـ volley قدّامِك، وما تطوّلي الضربة', 'الـ volley قدّامكن، وما تطوّلوا الضربة') },
-  bhVolley: { en: 'split step before every volley', fr: 'split step avant chaque volée', lb: same('split step abel kel volley'), ar: same('split step قبل كل volley') },
-  bandeja: { en: 'bandeja: hit the ball in front of you', fr: 'bandeja : frappe la balle devant toi', lb: (w) => g(w, 'bandeja: edrob el tabe 2eddemak', 'bandeja: edrbe el tabe 2eddemik', 'bandeja: edrbo el tabe 2eddemkon'), ar: (w) => g(w, 'bandeja: اضرب الطابة قدّامك', 'bandeja: اضربي الطابة قدّامِك', 'bandeja: اضربوا الطابة قدّامكن') },
-  vibora: { en: 'víbora: cut the side of the ball', fr: 'víbora : coupe la balle sur le côté', lb: (w) => g(w, 'víbora: 2oss el tabe 3al jamb', 'víbora: 2osse el tabe 3al jamb', 'víbora: 2osso el tabe 3al jamb'), ar: (w) => g(w, 'víbora: قصّ الطابة عالجنب', 'víbora: قصّي الطابة عالجنب', 'víbora: قصّوا الطابة عالجنب') },
-  smash: { en: 'smash: only when the ball is really high', fr: 'smash : seulement quand la balle est vraiment haute', lb: same('smash: bas iza el tabe ktir 3alye'), ar: same('smash: بس إذا الطابة كتير عالية') },
-  bajada: { en: 'bajada: wait for the ball after the glass', fr: 'bajada : attends la balle après la vitre', lb: (w) => g(w, 'bajada: stanna el tabe ba3d el glass', 'bajada: stanne el tabe ba3d el glass', 'bajada: stanno el tabe ba3d el glass'), ar: (w) => g(w, 'bajada: استنّى الطابة بعد الـ glass', 'bajada: استنّي الطابة بعد الـ glass', 'bajada: استنّوا الطابة بعد الـ glass') },
-  wallExits: { en: 'back glass: let the ball come off, then play it', fr: 'vitre : laisse la balle sortir, puis joue-la', lb: (w) => g(w, 'back glass: khalli el tabe tetla3, ba3den l3abha', 'back glass: khalli el tabe tetla3, ba3den l3abiya', 'back glass: khallo el tabe tetla3, ba3den l3abouwa'), ar: (w) => g(w, 'back glass: خلّي الطابة تطلع، بعدين العبها', 'back glass: خلّي الطابة تطلع، بعدين العبيها', 'back glass: خلّوا الطابة تطلع، بعدين العبوها') },
-  serve: { en: 'serve deep, then take the net', fr: 'sers long, puis monte au filet', lb: (w) => g(w, 'serve la wara, w tla3 3al net', 'serve la wara, w tla3e 3al net', 'serve la wara, w tla3o 3al net'), ar: (w) => g(w, 'سيرف لورا، وطلاع عالنت', 'سيرف لورا، وطلعي عالنت', 'سيرف لورا، وطلعوا عالنت') },
-  return: { en: 'return low, to the feet of the net player', fr: 'retour bas, dans les pieds du joueur au filet', lb: same('return wate, 3a ejrayn le 3al net'), ar: same('return واطي، عإجرين يلّي عالنت') },
-  chiquita: { en: 'chiquita: soft and low at their feet', fr: 'chiquita : douce et basse dans les pieds', lb: same('chiquita: shway shway w wate 3a ejrayon'), ar: same('chiquita: شوي شوي وواطية عإجريهن') },
-  lob: { en: 'lob higher and deeper, aim for the back glass', fr: 'lob plus haut et plus long, vise la vitre', lb: (w) => g(w, '3alle el lob aktar, w ba3to 3al back glass', '3alle el lob aktar, w ba3tih 3al back glass', '3allo el lob aktar, w ba3touh 3al back glass'), ar: (w) => g(w, 'علّي الـ lob أكتر، وبعتو عالـ back glass', 'علّي الـ lob أكتر، وبعتيه عالـ back glass', 'علّوا الـ lob أكتر، وبعتوه عالـ back glass') },
-  footwork: { en: 'keep your feet moving after every shot', fr: 'continue à bouger tes pieds après chaque coup', lb: (w) => g(w, '7arrek ejrayk ba3d kel darbe', '7arrke ejrayki ba3d kel darbe', '7arrko ejraykon ba3d kel darbe'), ar: (w) => g(w, 'حرّك إجريك بعد كل ضربة', 'حرّكي إجريكي بعد كل ضربة', 'حرّكوا إجريكن بعد كل ضربة') },
+  forehand: { en: 'forehand: turn your shoulders early', fr: 'coup droit : tourne les épaules tôt' },
+  backhand: { en: 'backhand: shoulder turn, ball in front', fr: 'revers : épaule tournée, balle devant' },
+  fhVolley: { en: 'volley in front of you, short swing', fr: 'volée devant toi, geste court' },
+  bhVolley: { en: 'split step before every volley', fr: 'split step avant chaque volée' },
+  bandeja: { en: 'bandeja: hit the ball in front of you', fr: 'bandeja : frappe la balle devant toi' },
+  vibora: { en: 'víbora: cut the side of the ball', fr: 'víbora : coupe la balle sur le côté' },
+  smash: { en: 'smash: only when the ball is really high', fr: 'smash : seulement quand la balle est vraiment haute' },
+  bajada: { en: 'bajada: wait for the ball after the glass', fr: 'bajada : attends la balle après la vitre' },
+  wallExits: { en: 'back glass: let the ball come off, then play it', fr: 'vitre : laisse la balle sortir, puis joue-la' },
+  serve: { en: 'serve deep, then take the net', fr: 'sers long, puis monte au filet' },
+  return: { en: 'return low, to the feet of the net player', fr: 'retour bas, dans les pieds du joueur au filet' },
+  chiquita: { en: 'chiquita: soft and low at their feet', fr: 'chiquita : douce et basse dans les pieds' },
+  lob: { en: 'lob higher and deeper, aim for the back glass', fr: 'lob plus haut et plus long, vise la vitre' },
+  footwork: { en: 'keep your feet moving after every shot', fr: 'continue à bouger tes pieds après chaque coup' },
 }
 
-const NEXT_AR: Partial<Record<SkillId, string>> = { wallExits: 'الـ back glass', serve: 'سيرف وطلعة عالنت', footwork: 'الـ footwork' }
 const NEXT_FR = (s: SkillId) => SKILLS.find((x) => x.id === s)!.fr.toLowerCase()
 
-export type MsgVariant = 'en' | 'fr' | 'arabizi' | 'arabic'
+export type MsgVariant = 'en' | 'fr'
 
-export function defaultVariant(lang: Lang, script: Script): MsgVariant {
-  if (lang === 'lb') return script === 'arabic' ? 'arabic' : 'arabizi'
-  return lang
+export function defaultVariant(lang: Lang): MsgVariant {
+  return lang === 'fr' ? 'fr' : 'en'
 }
 
 export type MessageInput = {
@@ -230,7 +223,6 @@ export type MessageInput = {
 
 export function draftMessage(m: MessageInput, v: MsgVariant): string {
   const tips = [...new Set(m.weakSkills)].slice(0, 2).map((s) => TIPS[s])
-  const forWho: Who = m.minor ? 'pl' : m.who
   const nx = m.next
   const parentFirst = m.minor?.parent.split(' ')[0]
 
@@ -241,37 +233,16 @@ export function draftMessage(m: MessageInput, v: MsgVariant): string {
     const per = m.perPlayer?.map((p) => `${p.name}: ${TIPS[p.skill].en}`) ?? []
     return [head, ...lines, ...per, 'Homework: 10 min of wall practice.', 'Vamos! 💪'].join('\n')
   }
-  if (v === 'fr') {
-    const lines = tips.map((x, i) => `${i + 1}. ${x.fr}`)
-    if (nx) lines.push(`${lines.length + 1}. la prochaine fois : ${NEXT_FR(nx)}`)
-    const head = m.minor ? `Bonjour ${parentFirst} ! Petit point sur la séance de ${m.first} 🎾` : m.who === 'pl' ? 'Super séance aujourd’hui l’équipe ! 🎾' : `Super séance aujourd’hui ${m.first} ! 🎾`
-    const per = m.perPlayer?.map((p) => `${p.name} : ${TIPS[p.skill].fr}`) ?? []
-    return [head, ...lines, ...per, 'Devoir : 10 min contre le mur.', 'Vamos ! 💪'].join('\n')
-  }
-  if (v === 'arabizi') {
-    const lines = tips.map((x, i) => `${i + 1}. ${x.lb(forWho)}`)
-    if (nx) lines.push(`${lines.length + 1}. el marra el jeye: ${nx === 'serve' ? 'serve w tal3a 3al net' : skillName(nx).toLowerCase()}`)
-    const head = m.minor
-      ? `Marhaba ${parentFirst}! Hayda update 3an session ${m.first} lyom 🎾`
-      : `${g(m.who, 'Ya3tik', 'Ya3tiki', 'Ya3tikon')} el 3afye${m.who === 'pl' ? '' : ` ya ${m.first}`}! 🎾`
-    const per = m.perPlayer?.map((p) => `${p.name}: ${TIPS[p.skill].lb('m')}`) ?? []
-    return [head, ...lines, ...per, 'Homework: 10 min 3al 7eyt.', 'Yalla vamos! 💪'].join('\n')
-  }
-  const ar = ['١', '٢', '٣']
-  const lines = tips.map((x, i) => `${ar[i]}. ${x.ar(forWho)}`)
-  if (nx) lines.push(`${ar[lines.length]}. المرة الجاية: ${NEXT_AR[nx] ?? `الـ ${skillName(nx).toLowerCase()}`}`)
-  const head = m.minor
-    ? `مرحبا ${parentFirst}! هيدا update عن سيشن ${m.first} اليوم 🎾`
-    : `${g(m.who, 'يعطيك', 'يعطيكي', 'يعطيكن')} العافية${m.who === 'pl' ? '' : ` يا ${m.first}`}! 🎾`
-  const per = m.perPlayer?.map((p) => `${p.name}: ${TIPS[p.skill].ar('m')}`) ?? []
-  return [head, ...lines, ...per, 'Homework: ١٠ دقايق عالحيط.', 'يلّا vamos! 💪'].join('\n')
+  const lines = tips.map((x, i) => `${i + 1}. ${x.fr}`)
+  if (nx) lines.push(`${lines.length + 1}. la prochaine fois : ${NEXT_FR(nx)}`)
+  const head = m.minor ? `Bonjour ${parentFirst} ! Petit point sur la séance de ${m.first} 🎾` : m.who === 'pl' ? 'Super séance aujourd’hui l’équipe ! 🎾' : `Super séance aujourd’hui ${m.first} ! 🎾`
+  const per = m.perPlayer?.map((p) => `${p.name} : ${TIPS[p.skill].fr}`) ?? []
+  return [head, ...lines, ...per, 'Devoir : 10 min contre le mur.', 'Vamos ! 💪'].join('\n')
 }
 
 export const RENEW: Record<MsgVariant, (first: string, fem: boolean, left: number) => string> = {
   en: (n, _f, l) => `Hi ${n}! ${l === 0 ? 'Your pack is finished' : `Only ${l} lesson${l > 1 ? 's' : ''} left on your pack`} 🎾 Do you want to renew? Vamos! 💪`,
   fr: (n, _f, l) => `Salut ${n} ! ${l === 0 ? 'Ton pack est terminé' : `Plus que ${l} leçon${l > 1 ? 's' : ''} sur ton pack`} 🎾 Tu veux renouveler ? Vamos ! 💪`,
-  arabizi: (n, f, l) => `Hi ${n}! ${l === 0 ? 'Khelis el pack' : `Ba2ye bas ${l} lesson${l > 1 ? 's' : ''} bel pack`} 🎾 ${f ? 'Baddik tjaddide' : 'Baddak tjadded'}? Yalla vamos! 💪`,
-  arabic: (n, f, l) => `هاي ${n}! ${l === 0 ? 'خلص الـ pack' : `باقي بس ${l === 1 ? 'درس واحد' : l === 2 ? 'درسين' : `${l} دروس`} بالـ pack`} 🎾 ${f ? 'بدّك تجدّدي' : 'بدّك تجدّد'}؟ يلّا vamos! 💪`,
 }
 
 /* ---------------- Next-session plan (F4) ---------------- */
