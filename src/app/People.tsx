@@ -314,7 +314,7 @@ export function GroupForm() {
                   addQuick()
                 }
               }}
-              placeholder="Add a new player by name"
+              placeholder="New player’s name"
             />
             <button type="button" className="pill-btn" onClick={addQuick} disabled={!quick.trim()}>
               Add

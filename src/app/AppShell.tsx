@@ -1,11 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Back, Mic, People, Racket } from '../shared/icons'
 import { LogoMark } from '../shared/Logo'
 import { StoreProvider } from './store'
 import './app.css'
 
 export function AppShell() {
+  const { pathname } = useLocation()
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F7F5EF')
   }, [])
@@ -26,7 +27,8 @@ export function AppShell() {
           </p>
         </aside>
         <div className="app">
-          <Outlet />
+          {/* A new screen per route, so each one opens at the top. */}
+          <Outlet key={pathname} />
           <TabBar />
         </div>
       </div>

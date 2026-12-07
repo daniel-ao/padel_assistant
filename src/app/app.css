@@ -1570,3 +1570,124 @@ a.quick__btn:hover {
   text-decoration: none;
   font-size: 1.3rem;
 }
+
+/* ============ Phone fixes (v3) ============
+ * The app is a real phone shell: it is exactly the height of the screen, the page itself never
+ * scrolls, and each screen scrolls on its own. So every screen opens at the top, the tab bar and
+ * the main button stay put, and the page does not bounce or pull-to-refresh under your thumb.
+ */
+@media (max-width: 979px) {
+  html:has(.app-stage),
+  html:has(.app-stage) body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .app-stage {
+    height: 100svh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    justify-content: center;
+  }
+  .app {
+    height: 100%;
+    min-height: 0;
+  }
+  .tabbar,
+  .toast {
+    position: absolute;
+  }
+}
+.app {
+  -webkit-tap-highlight-color: transparent;
+}
+.app button,
+.app a,
+.app input,
+.app [role='tab'] {
+  touch-action: manipulation; /* no 300 ms double-tap delay, no zoom on fast taps */
+}
+.screen {
+  min-height: 0;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-bottom: 7rem;
+  padding-bottom: calc(6.4rem + env(safe-area-inset-bottom));
+}
+.screen > * {
+  flex-shrink: 0; /* a long screen scrolls instead of squeezing its cards */
+}
+
+/* While typing, the keyboard needs the room: the tab bar fades away. */
+@media (max-width: 979px) {
+  .tabbar {
+    transition:
+      opacity 250ms var(--ease),
+      transform 250ms var(--ease);
+  }
+  .app:has(input:not([type='range']):focus, textarea:focus) .tabbar {
+    opacity: 0;
+    transform: translateY(120%);
+    pointer-events: none;
+  }
+}
+
+/* Thumb-sized targets (at least 44 px). */
+.pill-btn--sm {
+  min-height: 44px;
+}
+.toggle {
+  min-height: 44px;
+  padding: 0 0.4rem;
+}
+.langs-mini button {
+  min-height: 44px;
+}
+.block__swap {
+  width: 44px;
+  height: 44px;
+  top: 0.4rem;
+  right: 0.4rem;
+}
+.rating input {
+  height: 44px;
+}
+.chips--scroll {
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+.chips--scroll::-webkit-scrollbar {
+  display: none;
+}
+.chips--scroll > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Short phones (iPhone SE and similar): keep the main button compact. */
+@media (max-height: 700px) {
+  .bottom-action {
+    padding-top: 1rem;
+  }
+  .bottom-action__hint {
+    display: none;
+  }
+}
+
+/* The main button's band runs edge to edge and down to the tab bar, so nothing peeks through. */
+.bottom-action {
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+}
+.bottom-action::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: calc(6.4rem + env(safe-area-inset-bottom));
+  background: var(--paper);
+  pointer-events: none;
+}
